@@ -1,0 +1,9 @@
+[out:json][timeout:120];
+(
+ way["railway"~"rail|subway|light_rail"](35.66,139.55,35.74,139.70);
+ way["railway"~"rail|subway"](35.67,139.93,35.75,140.14);
+ node["railway"="station"](35.66,139.55,35.74,139.70);
+ node["railway"="station"](35.67,139.93,35.75,140.14);
+ node["public_transport"="station"](35.67,139.93,35.75,140.14);
+);
+out geom tags;
