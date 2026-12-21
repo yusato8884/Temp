@@ -11,9 +11,9 @@ U_MAX=520; band=SEC.line.buffer(15)
 def mkab(s):
     px,py,tx,ty=SEC.frame(s); nx,ny=ty,-tx; k=min(1.3,max(0.6,SEC.kAt(s)))
     return (lambda x,y:(((x-px)*tx+(y-py)*ty)*k,(x-px)*nx+(y-py)*ny))
-W1,W2=pickle.load(open('west_parse.pkl','rb'))
+W1,W2=pickle.load(open(f"{'depot' if sec=='depot' else 'west'}_parse.pkl",'rb'))
 lod1=[]; lod2=[]
-if sec=='west':
+if sec in ('west','depot'):
     inr=lambda s: SEC.wrange[0]<=SEC.s2w(s)<SEC.wrange[1]
     from shapely.geometry import Polygon as _P
     def ulat(b):

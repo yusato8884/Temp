@@ -1,0 +1,7 @@
+[out:json][timeout:120];
+(
+ way["railway"](35.650,139.810,35.675,139.840);
+ way["landuse"="railway"](35.650,139.810,35.675,139.840);
+ node["railway"="station"](35.650,139.810,35.675,139.840);
+);
+out geom tags;

@@ -3,7 +3,7 @@ import json, math, os, subprocess, sys
 import numpy as np, cv2
 from common import Sec, DS
 DSN=sys.argv[1]; SEC=Sec(DS[DSN][0],DS[DSN][1]); line=SEC.line; L=line.length
-NEAR_GAPS={'nakano':[[690,880]],'west':[],'sobu':[],'toyo':[[34696,35166],[37222,37692],[40284,40754],[43884,44354],[49984,50454]]}[DSN]
+NEAR_GAPS={'depot':[[18000,20000]],'nakano':[[690,880]],'west':[],'sobu':[],'toyo':[[34696,35166],[37222,37692],[40284,40754],[43884,44354],[49984,50454]]}[DSN]
 def frames(ss):
     out=[]
     for s in ss:

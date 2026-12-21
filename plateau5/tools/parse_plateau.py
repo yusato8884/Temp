@@ -2,12 +2,13 @@ import json, math, glob, os, pickle, collections, sys
 from multiprocessing import Pool
 from lxml import etree
 from shapely.geometry import Polygon, Point
-from common import Sec
+from common import Sec, L as LINES
 NS={'gml':'http://www.opengis.net/gml','bldg':'http://www.opengis.net/citygml/building/2.0','app':'http://www.opengis.net/citygml/appearance/2.0'}
 G='{%s}'%NS['gml']; B='{%s}'%NS['bldg']; A='{%s}'%NS['app']
 KIND={411:0,413:0,415:0,412:1,414:1,401:2,402:2,403:2,404:2,421:3,422:3,431:4,441:4,461:4}
-SEC=Sec('west'); U_MAX=520
+SECN=os.environ.get('SEC','west'); SEC=Sec(SECN); U_MAX=520
 band=SEC.line.buffer(15)
+if SECN=='depot': band=band.union(Polygon(LINES['depot']['yard']).buffer(6))  # 車両基地の中には建てない
 def read_app(fn):
     m={}
     for ev,el in etree.iterparse(fn, tag=A+'ParameterizedTexture'):
@@ -69,7 +70,7 @@ def work(fn):
     return mesh,lod1,lod2,st
 if __name__=='__main__':
     files={}
-    for fn in sorted(glob.glob('gml/*.gml')):
+    for fn in sorted(glob.glob('gml/*.gml' if SECN=='west' else f'gml_{SECN}/*.gml')):
         mesh=os.path.basename(fn).split('_')[1][:8]
         files.setdefault(mesh,fn)
     print(len(files),'meshes',flush=True)
@@ -84,4 +85,4 @@ if __name__=='__main__':
         if k in seen: continue
         seen.add(k); U1.append(b)
     print('total',dict(ST),'lod1',len(U1),'lod2',len(L2))
-    pickle.dump((U1,L2),open('west_parse.pkl','wb'))
+    pickle.dump((U1,L2),open(f'{SECN}_parse.pkl','wb'))
